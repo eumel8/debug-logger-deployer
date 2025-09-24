@@ -1,7 +1,6 @@
 name: Build Go (template)
 
 on:
-  push:
   release:
     types: [created]
 
