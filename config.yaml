@@ -1,0 +1,30 @@
+metadata:
+  name: debug-receiver
+  namespace: logging-system
+
+service:
+  port: 8080
+  targetPort: receiver
+
+deployment:
+  image: fluent/fluent-bit:4.0.10
+  args:
+    - "-i"
+    - "http"
+    - "-p"
+    - "port=8080"
+    - "-p"
+    - "buffer_max_size=32M"
+    - "-p"
+    - "buffer_chunk_size=4M"
+    - "-o"
+    - "stdout"
+
+clusterOutput:
+  endpoint: http://debug-receiver.logging-system:8080/bm4xops
+
+clusterFlow:
+  namespaces:
+    - capi-system
+    - capm3-system
+    - bmo-system
